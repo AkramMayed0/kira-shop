@@ -1,0 +1,39 @@
+.section {
+  padding: 6.5rem 5rem; background: var(--bg);
+  display: flex; flex-direction: column; align-items: flex-end;
+}
+.label {
+  font-size: 0.65rem; font-weight: 300; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--teal);
+  display: flex; align-items: center; gap: 0.7rem;
+  flex-direction: row-reverse; margin-bottom: 0.9rem;
+}
+.line { width: 22px; height: 1px; background: var(--teal); display: block; }
+.heading { font-size: clamp(1.9rem,3vw,3rem); font-weight: 300; color: var(--text); line-height: 1.15; text-align: right; margin-bottom: 1.2rem; }
+.heading em { font-style: italic; color: var(--teal); }
+.desc { font-size: 0.82rem; font-weight: 300; line-height: 2; color: var(--text-muted); margin-bottom: 2.5rem; max-width: 420px; text-align: right; }
+
+.channels { display: flex; flex-direction: column; gap: 0.8rem; width: 100%; max-width: 520px; }
+.channel {
+  display: flex; align-items: center; direction: rtl; gap: 1rem;
+  padding: 0.95rem 1.2rem;
+  border: 1px solid var(--border); color: var(--text);
+  transition: color 0.35s; position: relative; overflow: hidden;
+}
+.channel::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--teal); transform: scaleX(0); transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.77,0,0.175,1);
+}
+.channel:hover::before { transform: scaleX(1); }
+.channel:hover { color: var(--bg); }
+.channel > * { position: relative; z-index: 1; }
+
+.chIcon { font-size: 1.4rem; }
+.chInfo { flex: 1; }
+.chName { font-size: 0.58rem; font-weight: 300; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.15rem; transition: color 0.35s; }
+.channel:hover .chName { color: var(--bg); }
+.chHandle { font-size: 0.95rem; font-weight: 400; }
+.chArrow { font-size: 1rem; opacity: 0.35; }
+
+@media (max-width:1024px) { .section { padding-left: 2.5rem; padding-right: 2.5rem; } }

@@ -1,0 +1,47 @@
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem 3rem;
+  background: rgba(6, 15, 14, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  transition: padding 0.3s;
+}
+.scrolled { padding: 0.7rem 3rem; }
+
+.logo {
+  font-size: 1.7rem; font-weight: 500;
+  color: var(--text); letter-spacing: -0.02em;
+}
+.logo span { color: var(--teal); font-style: italic; }
+
+.links {
+  display: flex; gap: 2.2rem; list-style: none;
+}
+.links a {
+  font-size: 0.85rem; font-weight: 300;
+  color: var(--text-light);
+  transition: color 0.25s; position: relative;
+}
+.links a::after {
+  content: ''; position: absolute; bottom: -3px; right: 0;
+  width: 0; height: 1px; background: var(--teal);
+  transition: width 0.3s;
+}
+.links a:hover { color: var(--teal); }
+.links a:hover::after { width: 100%; }
+
+.cta {
+  background: var(--teal) !important;
+  color: var(--bg) !important;
+  padding: 0.45rem 1.2rem;
+  font-weight: 500 !important;
+  font-size: 0.82rem !important;
+}
+.cta:hover { background: var(--teal-dark) !important; }
+.cta::after { display: none !important; }
+
+@media (max-width: 600px) {
+  .links { display: none; }
+  .nav { padding: 1rem 1.5rem; }
+}

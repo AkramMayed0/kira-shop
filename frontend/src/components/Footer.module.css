@@ -1,0 +1,21 @@
+.footer { background: var(--bg-deep); padding: 4rem 5rem 2rem; }
+.top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding-bottom: 2.5rem; border-bottom: 1px solid var(--border);
+  margin-bottom: 1.8rem; flex-direction: row-reverse;
+}
+.brand { text-align: right; }
+.logo { font-size: 1.7rem; font-weight: 500; color: var(--text); letter-spacing: -0.02em; }
+.logo span { color: var(--teal); font-style: italic; }
+.tagline { font-size: 0.72rem; font-weight: 300; color: var(--text-muted); margin-top: 0.4rem; }
+
+.links { display: flex; gap: 4rem; }
+.colTitle { font-size: 0.58rem; font-weight: 300; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); margin-bottom: 1rem; }
+.col a { display: block; color: var(--text-muted); font-size: 0.78rem; font-weight: 300; margin-bottom: 0.5rem; transition: color 0.25s; }
+.col a:hover { color: var(--text); }
+
+.bottom { display: flex; justify-content: space-between; align-items: center; }
+.copy { font-size: 0.62rem; font-weight: 300; color: var(--text-muted); }
+.copy span { color: var(--teal); }
+
+@media (max-width:1024px) { .footer { padding-left: 2.5rem; padding-right: 2.5rem; } .top { flex-direction: column; gap: 2rem; } .links { gap: 2.5rem; } }

@@ -1,0 +1,126 @@
+.hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  padding-top: 75px; overflow: hidden; position: relative;
+}
+
+/* TEXT SIDE (right column) */
+.left {
+  display: flex; flex-direction: column; justify-content: center;
+  align-items: flex-end; text-align: right;
+  padding: 5rem 5rem 5rem 2rem; position: relative; z-index: 2;
+}
+
+.tag {
+  font-size: 0.78rem; font-weight: 300; letter-spacing: 0.16em;
+  color: var(--teal); margin-bottom: 1.4rem;
+  display: flex; align-items: center; gap: 0.8rem; flex-direction: row-reverse;
+}
+.tagLine { width: 28px; height: 1px; background: var(--teal); display: block; }
+
+.title {
+  font-size: clamp(3rem, 5.5vw, 5.5rem);
+  line-height: 1.05; font-weight: 300; color: var(--text);
+}
+.title strong { font-weight: 600; color: var(--teal); display: block; }
+
+.subtitle {
+  font-size: 0.95rem; font-weight: 300; color: var(--text-light);
+  margin: 1.4rem 0 2.8rem; line-height: 1.85; max-width: 380px; text-align: right;
+}
+
+.actions { display: flex; gap: 1rem; align-items: center; flex-direction: row-reverse; }
+
+.btnPrimary {
+  background: var(--teal); color: var(--bg);
+  padding: 0.85rem 2rem; font-family: 'Cairo', sans-serif;
+  font-size: 0.82rem; font-weight: 500;
+  position: relative; overflow: hidden; display: inline-block;
+  transition: color 0.3s;
+}
+.btnPrimary::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--bg-deep);
+  transform: translateX(-101%);
+  transition: transform 0.38s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.btnPrimary:hover::before { transform: translateX(0); } 
+.btnPrimary:hover { color: var(--teal); }
+
+.btnGhost {
+  color: var(--text-light); font-size: 0.82rem; font-weight: 300;
+  display: flex; align-items: center; gap: 0.5rem;
+  transition: color 0.25s, gap 0.25s;
+}
+.btnGhost:hover { color: var(--teal); gap: 0.9rem; }
+
+/* CARDS SIDE (left column) */
+.right {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute; width: 500px; height: 500px;
+  background: radial-gradient(ellipse at 40% 50%, rgba(46,196,182,0.1) 0%, transparent 65%);
+  border-radius: 60% 40% 70% 30% / 50% 60% 40% 70%;
+  animation: blobMorph 9s ease-in-out infinite;
+}
+@keyframes blobMorph {
+  0%,100% { border-radius: 60% 40% 70% 30% / 50% 60% 40% 70%; }
+  33%      { border-radius: 30% 70% 40% 60% / 70% 30% 60% 40%; }
+  66%      { border-radius: 50% 50% 30% 70% / 40% 60% 70% 30%; }
+}
+
+.grid {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 200px 200px; gap: 1rem;
+  padding: 3rem 2.5rem; transform: rotate(-2deg);
+}
+
+.card {
+  background: var(--bg-card);
+  padding: 1.3rem;
+  box-shadow: 4px 8px 24px rgba(0,0,0,0.45);
+  border: 1px solid var(--border);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.card:hover { box-shadow: 4px 14px 32px rgba(0,0,0,0.6); }
+
+.card1 { transform: translateY(0); }
+.card2 { transform: translateY(1.4rem); }
+.card3 { transform: translateY(-0.5rem); }
+.card4 { transform: translateY(0.8rem) rotate(1deg); }
+.card1:hover { transform: translateY(-5px); }
+.card2:hover { transform: translateY(calc(1.4rem - 5px)); }
+.card3:hover { transform: translateY(calc(-0.5rem - 5px)); }
+.card4:hover { transform: translateY(calc(0.8rem - 5px)) rotate(1deg); }
+
+.cardImg {
+  width: 100%; aspect-ratio: 4/5;
+  background: linear-gradient(135deg, #0d2e2c, #1a3a38);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.2rem; margin-bottom: 0.7rem;
+}
+.cardLabel {
+  font-size: 0.62rem; font-weight: 300; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text-muted);
+}
+
+.floatTag {
+  position: absolute; background: var(--teal); color: var(--bg);
+  font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.3rem 0.8rem; z-index: 10; font-weight: 500;
+}
+.t1 { top: 10%; left: 4%; transform: rotate(-3deg); }
+.t2 { bottom: 15%; right: 2%; transform: rotate(2deg); }
+
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: 1fr; }
+  .right { display: none; }
+  .left { padding: 4.5rem 2.5rem 3rem; align-items: flex-end; }
+}
+
+.cardImg { overflow: hidden; }
+.cardImg img { width: 100%; height: 100%; object-fit: cover; }

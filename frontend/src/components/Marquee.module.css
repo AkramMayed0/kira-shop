@@ -1,0 +1,12 @@
+.wrap { background: var(--bg-deep); padding: 0.8rem 0; overflow: hidden; }
+.track {
+  display: flex; white-space: nowrap;
+  animation: marquee 22s linear infinite;
+}
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.item {
+  font-size: 0.65rem; font-weight: 300; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--text-muted);
+  padding: 0 2rem; flex-shrink: 0;
+}
+.dot { color: var(--teal); margin: 0 0.3rem; }
