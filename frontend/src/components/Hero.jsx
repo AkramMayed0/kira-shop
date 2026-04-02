@@ -6,7 +6,7 @@ const CARDS = [
   { key: 'hero_tshirt', emoji: '👕', label: 'تيشرتات' },
   { key: 'hero_hoodie', emoji: '🧥', label: 'هوديات' },
   { key: 'hero_case',   emoji: '📱', label: 'كفرات' },
-  { key: 'hero_art',    emoji: '🎨', label: 'رسومات' },
+  { key: 'hero_art',    emoji: '🥾', label: 'كوتشات' },
 ]
 
 export default function Hero() {
