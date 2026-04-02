@@ -51,7 +51,6 @@ export default function ProductForm({ product, onSave, onClose }) {
     description: product?.description || '',
     badge: product?.badge || '',
     badgeType: product?.badgeType || '',
-    emoji: product?.emoji || '🛍️',
     bgGradient: product?.bgGradient || GRADIENTS[0],
     visible: product?.visible !== false,
   })
@@ -121,7 +120,6 @@ export default function ProductForm({ product, onSave, onClose }) {
               {imagePreview
                 ? <img src={imagePreview} alt="preview" className={styles.previewImg} />
                 : <div className={styles.uploadPlaceholder}>
-                    <span>{form.emoji}</span>
                     <p>انقر لرفع صورة</p>
                   </div>
               }
@@ -162,10 +160,6 @@ export default function ProductForm({ product, onSave, onClose }) {
             <div className={`${styles.field} ${styles.fullWidth}`}>
               <label>الوصف</label>
               <textarea value={form.description} onChange={e => set('description', e.target.value)} rows={2} placeholder="وصف قصير للمنتج..." />
-            </div>
-            <div className={styles.field}>
-              <label>الإيموجي</label>
-              <input value={form.emoji} onChange={e => set('emoji', e.target.value)} placeholder="🌿" />
             </div>
             <div className={styles.field}>
               <label>شارة (اختياري)</label>
