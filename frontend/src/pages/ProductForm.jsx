@@ -2,15 +2,6 @@ import { useState, useRef } from 'react'
 import { createProduct, updateProduct } from '../api'
 import styles from './ProductForm.module.css'
 
-const GRADIENTS = [
-  'linear-gradient(135deg,#0d2e2c,#1a4a47)',
-  'linear-gradient(135deg,#2a2010,#3d300a)',
-  'linear-gradient(135deg,#1e102a,#2e1a40)',
-  'linear-gradient(135deg,#0d1e2a,#0e2a3d)',
-  'linear-gradient(135deg,#2a1010,#3d1515)',
-  'linear-gradient(135deg,#102a10,#153d15)',
-]
-
 function compressImage(file, maxPx = 800, quality = 0.8) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
@@ -51,7 +42,6 @@ export default function ProductForm({ product, onSave, onClose }) {
     description: product?.description || '',
     badge: product?.badge || '',
     badgeType: product?.badgeType || '',
-    bgGradient: product?.bgGradient || GRADIENTS[0],
     visible: product?.visible !== false,
   })
   const [imagePreview, setImagePreview] = useState(product?.image || '')
@@ -114,7 +104,7 @@ export default function ProductForm({ product, onSave, onClose }) {
           <div className={styles.imageSection}>
             <div
               className={styles.imagePreview}
-              style={{ background: imagePreview ? 'none' : form.bgGradient }}
+              style={{ background: imagePreview ? 'none' : '#1a2a2a' }}
               onClick={() => !imagePreview && fileRef.current?.click()}
             >
               {imagePreview
@@ -141,12 +131,12 @@ export default function ProductForm({ product, onSave, onClose }) {
               <input value={form.name} onChange={e => set('name', e.target.value)} required placeholder="النباتات الحالمة" />
             </div>
             <div className={styles.field}>
-              <label>النوع (للعرض) *</label>
-              <input value={form.type} onChange={e => set('type', e.target.value)} required placeholder="تيشرت / هودي / كفر / بواتي" />
-            </div>
-            <div className={styles.field}>
               <label>الفئة *</label>
-              <select value={form.category} onChange={e => set('category', e.target.value)}>
+              <select value={form.category} onChange={e => {
+                const labels = { tshirt: 'تيشرت', hoodie: 'هودي', case: 'كفر موبايل', boots: 'بواتي' }
+                set('category', e.target.value)
+                set('type', labels[e.target.value] || '')
+              }}>
                 <option value="tshirt">تيشرت</option>
                 <option value="hoodie">هودي</option>
                 <option value="case">كفر موبايل</option>
@@ -163,28 +153,17 @@ export default function ProductForm({ product, onSave, onClose }) {
             </div>
             <div className={styles.field}>
               <label>شارة (اختياري)</label>
-              <input value={form.badge} onChange={e => set('badge', e.target.value)} placeholder="جديد / الأكثر طلبًا" />
-            </div>
-            <div className={styles.field}>
-              <label>نوع الشارة</label>
-              <select value={form.badgeType} onChange={e => set('badgeType', e.target.value)}>
-                <option value="">عادي</option>
-                <option value="art">فن (أخضر)</option>
-                <option value="sale">مبيعات (أحمر)</option>
+              <select value={form.badge} onChange={e => {
+                const types = { '': '', 'جديد': '', 'الأكثر طلبًا': 'sale', 'فن': 'art', 'محدود': 'sale' }
+                set('badge', e.target.value)
+                set('badgeType', types[e.target.value] ?? form.badgeType)
+              }}>
+                <option value="">بدون شارة</option>
+                <option value="جديد">جديد</option>
+                <option value="الأكثر طلبًا">الأكثر طلبًا</option>
+                <option value="فن">فن</option>
+                <option value="محدود">محدود</option>
               </select>
-            </div>
-            <div className={`${styles.field} ${styles.fullWidth}`}>
-              <label>لون الخلفية</label>
-              <div className={styles.gradientPicker}>
-                {GRADIENTS.map(g => (
-                  <div
-                    key={g}
-                    className={`${styles.gradientSwatch} ${form.bgGradient === g ? styles.activeSwatch : ''}`}
-                    style={{ background: g }}
-                    onClick={() => set('bgGradient', g)}
-                  />
-                ))}
-              </div>
             </div>
             <div className={`${styles.field} ${styles.fullWidth}`}>
               <label className={styles.checkLabel}>
