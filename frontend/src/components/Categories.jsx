@@ -4,8 +4,8 @@ import styles from './Categories.module.css'
 import { fetchSettings } from '../api'
 
 const CATS = [
-  { key: 'cat_tshirt', emoji: '🥾', name: 'كوتشات',      count: 'طباعة أصلية',    bg: 'linear-gradient(160deg,#0d2e2c,#1a4a47)' },
-  { key: 'cat_hoodie', emoji: '🧥', name: 'هوديات',        count: 'راحة وفن',       bg: 'linear-gradient(160deg,#2a2010,#3d300a)' },
+  { key: 'cat_tshirt', emoji: '🥾', name: 'كوتشات',      count: 'راحة وفن',    bg: 'linear-gradient(160deg,#0d2e2c,#1a4a47)' },
+  { key: 'cat_hoodie', emoji: '🧥', name: 'هوديات',        count: 'طباعة أصلية',       bg: 'linear-gradient(160deg,#2a2010,#3d300a)' },
   { key: 'cat_case',   emoji: '📱', name: 'كفرات موبايل',  count: 'تصاميم مرسومة',  bg: 'linear-gradient(160deg,#1e102a,#2e1a40)' },
   { key: 'cat_art',    emoji: '🖼️', name: 'لوحات فنية',    count: 'رسومات أصلية',   bg: 'linear-gradient(160deg,#0d1e2a,#0e2a3d)' },
 ]
