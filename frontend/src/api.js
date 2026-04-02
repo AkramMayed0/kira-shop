@@ -14,18 +14,25 @@ function authHeaders() {
 
 // ─── Session Cache ────────────────────────────────────────
 
-// Products: stored in sessionStorage (small URLs, survives re-renders)
+// Products: cached for 2 minutes only — so new products appear quickly
 const PRODUCTS_CACHE_KEY = 'kira_cache_products'
+const PRODUCTS_CACHE_TTL = 2 * 60 * 1000 // 2 minutes in ms
 
 function productsFromStorage() {
   try {
     const raw = sessionStorage.getItem(PRODUCTS_CACHE_KEY)
-    return raw ? JSON.parse(raw) : null
+    if (!raw) return null
+    const { data, ts } = JSON.parse(raw)
+    if (Date.now() - ts > PRODUCTS_CACHE_TTL) {
+      sessionStorage.removeItem(PRODUCTS_CACHE_KEY)
+      return null
+    }
+    return data
   } catch { return null }
 }
 
 function productsToStorage(data) {
-  try { sessionStorage.setItem(PRODUCTS_CACHE_KEY, JSON.stringify(data)) }
+  try { sessionStorage.setItem(PRODUCTS_CACHE_KEY, JSON.stringify({ data, ts: Date.now() })) }
   catch { /* quota exceeded — skip silently */ }
 }
 
