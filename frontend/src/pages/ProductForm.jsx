@@ -11,11 +11,32 @@ const GRADIENTS = [
   'linear-gradient(135deg,#102a10,#153d15)',
 ]
 
-function toBase64(file) {
+function compressImage(file, maxPx = 800, quality = 0.8) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
-    reader.onload = () => resolve(reader.result)
     reader.onerror = reject
+    reader.onload = () => {
+      const img = new Image()
+      img.onerror = reject
+      img.onload = () => {
+        let { width, height } = img
+        if (width > maxPx || height > maxPx) {
+          if (width > height) {
+            height = Math.round(height * maxPx / width)
+            width = maxPx
+          } else {
+            width = Math.round(width * maxPx / height)
+            height = maxPx
+          }
+        }
+        const canvas = document.createElement('canvas')
+        canvas.width = width
+        canvas.height = height
+        canvas.getContext('2d').drawImage(img, 0, 0, width, height)
+        resolve(canvas.toDataURL('image/jpeg', quality))
+      }
+      img.src = reader.result
+    }
     reader.readAsDataURL(file)
   })
 }
@@ -36,6 +57,7 @@ export default function ProductForm({ product, onSave, onClose }) {
   })
   const [imagePreview, setImagePreview] = useState(product?.image || '')
   const [imageBase64, setImageBase64] = useState(product?.image || '')
+  const [imageChanged, setImageChanged] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const fileRef = useRef()
@@ -48,9 +70,10 @@ export default function ProductForm({ product, onSave, onClose }) {
     const file = e.target.files[0]
     if (!file) return
     try {
-      const base64 = await toBase64(file)
-      setImageBase64(base64)
-      setImagePreview(base64)
+      const compressed = await compressImage(file)
+      setImageBase64(compressed)
+      setImagePreview(compressed)
+      setImageChanged(true)
     } catch {
       setError('فشل تحميل الصورة')
     }
@@ -59,6 +82,7 @@ export default function ProductForm({ product, onSave, onClose }) {
   function removeImage() {
     setImageBase64('')
     setImagePreview('')
+    setImageChanged(true)
     if (fileRef.current) fileRef.current.value = ''
   }
 
@@ -67,7 +91,7 @@ export default function ProductForm({ product, onSave, onClose }) {
     setError('')
     setLoading(true)
     try {
-      const payload = { ...form, image: imageBase64 }
+      const payload = { ...form, ...(imageChanged ? { image: imageBase64 } : {}) }
       const saved = isEdit
         ? await updateProduct(product._id, payload)
         : await createProduct(payload)
