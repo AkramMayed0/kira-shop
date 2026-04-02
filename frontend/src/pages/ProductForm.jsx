@@ -105,7 +105,7 @@ export default function ProductForm({ product, onSave, onClose }) {
             <div
               className={styles.imagePreview}
               style={{ background: imagePreview ? 'none' : '#1a2a2a' }}
-              onClick={() => !imagePreview && fileRef.current?.click()}
+              onClick={() => fileRef.current?.click()}
             >
               {imagePreview
                 ? <img src={imagePreview} alt="preview" className={styles.previewImg} />
@@ -114,15 +114,10 @@ export default function ProductForm({ product, onSave, onClose }) {
                   </div>
               }
             </div>
-            <div className={styles.imageActions}>
-              <input type="file" accept="image/*" ref={fileRef} onChange={handleImageChange} className={styles.fileInput} />
-              <button type="button" onClick={() => fileRef.current?.click()} className={styles.uploadBtn}>
-                📷 {imagePreview ? 'تغيير الصورة' : 'رفع صورة'}
-              </button>
-              {imagePreview && (
-                <button type="button" onClick={removeImage} className={styles.removeImgBtn}>🗑 حذف</button>
-              )}
-            </div>
+            <input type="file" accept="image/*" ref={fileRef} onChange={handleImageChange} className={styles.fileInput} />
+            {imagePreview && (
+              <button type="button" onClick={removeImage} className={styles.removeImgBtn}>🗑 حذف الصورة</button>
+            )}
           </div>
 
           <div className={styles.fields}>
