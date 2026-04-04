@@ -8,6 +8,8 @@ const tabs = [
   { key: 'hoodie', label: 'هوديات' },
   { key: 'case',   label: 'كفرات' },
   { key: 'boots',  label: 'بواتي' },
+  { key: 'art',    label: 'لوحات' },
+  { key: 'gift',   label: 'هدايا' },
 ]
 
 const DEMO = [

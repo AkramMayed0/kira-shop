@@ -31,6 +31,8 @@ const CATEGORIES = [
   { value: 'hoodie', label: 'هودي',        icon: '🧥' },
   { value: 'case',   label: 'كفر موبايل', icon: '📱' },
   { value: 'boots',  label: 'بواتي',       icon: '👟' },
+  { value: 'art',    label: 'لوحات فنية',  icon: '🎨' },
+  { value: 'gift',   label: 'هدايا',       icon: '🎁' },
 ]
 
 const BADGES = [

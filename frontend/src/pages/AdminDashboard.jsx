@@ -64,7 +64,7 @@ export default function AdminDashboard() {
     showToast(isNew ? 'تم إضافة المنتج ✓' : 'تم تحديث المنتج ✓')
   }
 
-const categoryLabel = { tshirt: 'تيشرت', hoodie: 'هودي', case: 'كفر موبايل', boots: 'بواتي' }
+const categoryLabel = { tshirt: 'تيشرت', hoodie: 'هودي', case: 'كفر موبايل', boots: 'بواتي', art: 'لوحات فنية', gift: 'هدايا' }
 
   return (
     <div className={styles.page}>
