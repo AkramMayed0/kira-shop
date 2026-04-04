@@ -30,7 +30,7 @@
   transform: translateY(35px); transition: transform 0.38s ease;
 }
 .card:hover .info { transform: translateY(0); }
-.name { font-size: 1.05rem; font-weight: 400; color: var(--text); margin-bottom: 2rem; }
+.name { font-size: 1.05rem; font-weight: 400; color: var(--text); margin-bottom: 1rem; }
 .count { font-size: 0.58rem; font-weight: 300; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); }
 
 .arrow {
