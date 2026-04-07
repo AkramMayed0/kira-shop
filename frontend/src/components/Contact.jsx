@@ -13,7 +13,7 @@ export default function Contact() {
           <span className={styles.chIcon}>💬</span>
           <div className={styles.chInfo}>
             <div className={styles.chName}>واتساب</div>
-            <div className={styles.chHandle}>7733262227</div>
+            <div className={styles.chHandle}>733262227</div>
           </div>
             <span className={styles.chArrow}>←</span>
         </a>
