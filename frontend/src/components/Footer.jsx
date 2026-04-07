@@ -24,7 +24,7 @@ export default function Footer() {
           </div>
           <div className={styles.col}>
             <div className={styles.colTitle}>تواصل</div>
-            <a href="https://wa.me/+967775756732" target="_blank" rel="noreferrer">واتساب</a>
+            <a href="https://wa.me/+967733262227" target="_blank" rel="noreferrer">واتساب</a>
             <a href="https://instagram.com/kirastore.ye" target="_blank" rel="noreferrer">انستغرام</a>
           </div>
         </div>

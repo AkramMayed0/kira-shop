@@ -9,11 +9,11 @@ export default function Contact() {
        .حاب قطعة معينة أو تصميم خاص؟ تواصل معنا عبر الواتساب أو الانستغرام
       </p>
       <div className={styles.channels}>
-        <a href="https://wa.me/+967775756732" target="_blank" rel="noreferrer" className={styles.channel}>
+        <a href="https://wa.me/+967733262227" target="_blank" rel="noreferrer" className={styles.channel}>
           <span className={styles.chIcon}>💬</span>
           <div className={styles.chInfo}>
             <div className={styles.chName}>واتساب</div>
-            <div className={styles.chHandle}>775756732</div>
+            <div className={styles.chHandle}>7733262227</div>
           </div>
             <span className={styles.chArrow}>←</span>
         </a>

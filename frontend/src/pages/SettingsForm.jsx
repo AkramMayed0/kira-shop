@@ -6,7 +6,7 @@ const HERO_SLOTS = [
   { key: 'hero_tshirt', label: 'تيشرتات', emoji: '👕' },
   { key: 'hero_hoodie', label: 'هوديات',   emoji: '🧥' },
   { key: 'hero_case',   label: 'كفرات',    emoji: '📱' },
-  { key: 'hero_art',    label: 'رسومات',   emoji: '🎨' },
+  { key: 'hero_art',    label: 'كوتشات',   emoji: '🎨' },
 ]
 
 const CAT_SLOTS = [
