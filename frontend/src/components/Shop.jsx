@@ -21,7 +21,7 @@ const DEMO = [
   { _id:'6', category:'case',   emoji:'🌸', name:'بتلة وحبر', type:'كفر موبايل', price:180, bgGradient:'linear-gradient(135deg,#102a10,#153d15)', badge:'فن', badgeType:'art' },
 ]
 
-export default function Shop() {
+export default function Shop({ onProductClick }) {
   const [active, setActive] = useState('all')
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)
@@ -34,6 +34,12 @@ export default function Shop() {
   }, [])
 
   const visible = products.filter(p => active === 'all' || p.category === active)
+
+  function handleCardClick(e, product) {
+    // Don't trigger if clicking the "اطلب الان" button
+    if (e.target.closest('a')) return
+    if (onProductClick) onProductClick(product._id)
+  }
 
   return (
     <section id="shop" className={styles.section}>
@@ -73,7 +79,12 @@ export default function Shop() {
       ) : (
         <div className={styles.grid}>
           {visible.map(p => (
-            <div key={p._id} className={styles.card}>
+            <div
+              key={p._id}
+              className={styles.card}
+              onClick={e => handleCardClick(e, p)}
+              style={{ cursor: 'pointer' }}
+            >
               <div className={styles.img} style={{ background: p.image ? 'none' : p.bgGradient }}>
                 {p.image
                   ? <img src={p.image} alt={p.name} className={styles.productImg} />

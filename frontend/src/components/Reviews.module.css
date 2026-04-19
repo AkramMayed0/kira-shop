@@ -1,0 +1,417 @@
+.section {
+  background: var(--bg-section);
+  padding: 7rem 0 6rem;
+  overflow: hidden;
+  direction: rtl;
+  position: relative;
+}
+
+.inner {
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* ── HEADER ── */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  padding: 0 5rem 3.5rem;
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 0 1.5rem 2.5rem;
+  }
+}
+
+/* RTL label: line on right, text after */
+.label {
+  font-size: 0.65rem;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--teal);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-direction: row;
+  margin-bottom: 0.9rem;
+}
+
+.line {
+  width: 22px;
+  height: 1px;
+  background: var(--teal);
+  display: block;
+  flex-shrink: 0;
+}
+
+.heading {
+  font-size: clamp(1.9rem, 3.5vw, 3.2rem);
+  font-weight: 300;
+  color: var(--text);
+  line-height: 1.15;
+}
+
+.heading em {
+  font-style: italic;
+  color: var(--teal);
+}
+
+/* ── STATS ── */
+.statsCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .statsCard {
+    width: 100%;
+  }
+}
+
+.statsScore {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.scoreNum {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+
+.scoreRight {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.scoreSub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.statsDivider {
+  width: 1px;
+  height: 64px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+@media (max-width: 500px) {
+  .statsDivider {
+    display: none;
+  }
+}
+
+.statsBars {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 140px;
+}
+
+.barRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.barLabel {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  width: 10px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.barStar {
+  flex-shrink: 0;
+}
+
+.barTrack {
+  flex: 1;
+  height: 4px;
+  background: rgba(46, 196, 182, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+  min-width: 80px;
+}
+
+.barFill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 0;
+}
+
+.barPct {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  width: 30px;
+  text-align: left;
+  flex-shrink: 0;
+}
+
+/* ── CAROUSEL ── */
+.carouselWrap {
+  position: relative;
+  overflow: hidden;
+  /* Vertical padding on the wrapper, NOT the track — keeps translateX(-50%) math clean */
+  padding: 20px 0 32px;
+}
+
+.fadeL {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  background: linear-gradient(to right, var(--bg-section), transparent);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.fadeR {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  background: linear-gradient(to left, var(--bg-section), transparent);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ── TRACK — NO padding, NO gap at edges ──
+   Width = sum of all cards + gaps.
+   Animation moves exactly -50% so the second copy lands where the first started.
+   This means: loopItems = [...padded, ...padded] and we animate translateX(0 → -50%).
+   The two halves are identical so the reset is invisible.
+*/
+.track {
+  display: flex;
+  gap: 18px;
+  /* NO padding here — padding breaks the -50% calculation */
+  width: max-content;
+  animation: scroll 40s linear infinite;
+  will-change: transform;
+}
+
+.trackPaused {
+  animation-play-state: paused;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── CARD ── */
+.card {
+  width: 300px;
+  flex-shrink: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 24px 22px 18px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  direction: rtl;
+}
+
+.card:hover {
+  border-color: rgba(46, 196, 182, 0.28);
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.quoteDecor {
+  position: absolute;
+  top: -6px;
+  right: 18px;
+  font-size: 5.5rem;
+  line-height: 1;
+  color: var(--teal);
+  opacity: 0.1;
+  font-family: Georgia, serif;
+  pointer-events: none;
+  user-select: none;
+}
+
+.comment {
+  font-size: 0.83rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--text-light);
+  margin: 0 0 16px;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-align: right;
+}
+
+.cardBottom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  flex-direction: row-reverse;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.cardMeta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  text-align: right;
+}
+
+.reviewer {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.productTag {
+  font-size: 0.63rem;
+  color: var(--teal);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  flex-shrink: 0;
+}
+
+/* ── Skeletons ── */
+.skeletonRow {
+  display: flex;
+  gap: 18px;
+  padding: 20px 5rem 32px;
+  overflow: hidden;
+}
+
+.skeleton {
+  width: 300px;
+  height: 170px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, var(--bg-card) 25%, rgba(46, 196, 182, 0.04) 50%, var(--bg-card) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+  border: 1px solid var(--border);
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ── CTA BUTTON ──
+   The text must be in a <span> with z-index > 0, ABOVE the ::before overlay.
+   Do NOT use isolation:isolate on the button — it traps children in a stacking context
+   that actually makes ::before render above .ctaText.
+   Correct stack: ::before z-index:0, .ctaText z-index:1 → text always on top.
+*/
+.cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 3.5rem;
+  padding: 0 5rem;
+}
+
+@media (max-width: 768px) {
+  .cta {
+    padding: 0 1.5rem;
+  }
+}
+
+.ctaBtn {
+  display: inline-block;
+  padding: 13px 40px;
+  background: transparent;
+  color: var(--teal);
+  border: 1px solid rgba(46, 196, 182, 0.4);
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  position: relative;
+  overflow: hidden;
+  /* NO isolation — it breaks z-index layering of children vs ::before */
+}
+
+/* Teal fill slides in on hover */
+.ctaBtn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--teal);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.38s cubic-bezier(0.77, 0, 0.175, 1);
+  z-index: 0;
+}
+
+.ctaBtn:hover::before {
+  transform: scaleX(1);
+}
+
+/* Text span sits ABOVE the ::before overlay */
+.ctaText {
+  position: relative;
+  z-index: 1;
+  color: var(--teal);
+  transition: color 0.35s;
+  display: inline-block;
+}
+
+/* On hover: fill is teal → text must become dark to be readable */
+.ctaBtn:hover .ctaText {
+  color: var(--bg);
+}
