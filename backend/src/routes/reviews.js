@@ -1,6 +1,7 @@
 import express from 'express'
 import Review from '../models/Review.js'
 import Product from '../models/Product.js'
+import Customer from '../models/Customer.js'
 import authMiddleware from '../middleware/auth.js'
 import { customerAuth } from './customers.js'
 import { sendReviewConfirmEmail } from '../utils/email.js'
@@ -75,6 +76,9 @@ router.post('/:productId', customerAuth, async (req, res) => {
     })
     await review.save()
 
+    // ── Increment reviewCount on the customer ──────────
+    await Customer.findByIdAndUpdate(req.customer.id, { $inc: { reviewCount: 1 } })
+
     const product = await Product.findById(req.params.productId, 'name').catch(() => null)
     sendReviewConfirmEmail({
       to: req.customer.email, name: req.customer.name,
@@ -85,8 +89,15 @@ router.post('/:productId', customerAuth, async (req, res) => {
   } catch (err) { res.status(400).json({ error: err.message }) }
 })
 
+// DELETE — also decrements reviewCount
 router.delete('/:id', authMiddleware, async (req, res) => {
   try {
+    const review = await Review.findById(req.params.id)
+    if (review) {
+      await Customer.findByIdAndUpdate(review.customerId, {
+        $inc: { reviewCount: -1 }
+      })
+    }
     await Review.findByIdAndDelete(req.params.id)
     res.json({ success: true })
   } catch (err) { res.status(500).json({ error: err.message }) }

@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useCustomerAuth } from '../context/CustomerAuthContext'
 import AuthModal from '../components/AuthModal'
 import styles from './ProfilePage.module.css'
+import { User, PenLine, Lock, LogOut } from 'lucide-react'
 
 const BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 
@@ -10,7 +11,43 @@ function authH() {
   return { 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}` }
 }
 
-// ── Stat card ───────────────────────────────────────────
+// ── Skeleton components ─────────────────────────────────
+function SidebarSkeleton() {
+  return (
+    <aside className={styles.sidebar}>
+      <div className={styles.skeletonAvatar} />
+      <div className={`${styles.skeletonLine} ${styles.skeletonName}`} />
+      <div className={`${styles.skeletonLine} ${styles.skeletonEmail}`} />
+      <div className={`${styles.skeletonLine} ${styles.skeletonJoin}`} />
+      <div className={styles.skeletonNav}>
+        <div className={`${styles.skeletonLine} ${styles.skeletonNavItem}`} />
+        <div className={`${styles.skeletonLine} ${styles.skeletonNavItem}`} />
+        <div className={`${styles.skeletonLine} ${styles.skeletonNavItem}`} />
+        <div className={`${styles.skeletonLine} ${styles.skeletonNavItem}`} />
+      </div>
+    </aside>
+  )
+}
+
+function MainSkeleton() {
+  return (
+    <main className={styles.main}>
+      <div className={styles.section}>
+        <div className={`${styles.skeletonLine} ${styles.skeletonSectionTitle}`} />
+        <div className={styles.skeletonInfoGrid}>
+          {[...Array(5)].map((_, i) => (
+            <div key={i} className={styles.skeletonInfoRow}>
+              <div className={`${styles.skeletonLine} ${styles.skeletonInfoLabel}`} />
+              <div className={`${styles.skeletonLine} ${styles.skeletonInfoValue}`} />
+            </div>
+          ))}
+        </div>
+        <div className={`${styles.skeletonLine} ${styles.skeletonBtn}`} />
+      </div>
+    </main>
+  )
+}
+
 function StatCard({ icon, label, value }) {
   return (
     <div className={styles.statCard}>
@@ -22,31 +59,38 @@ function StatCard({ icon, label, value }) {
 }
 
 export default function ProfilePage() {
-  const { customer, updateCustomer, logout } = useCustomerAuth()
-  const [tab, setTab]         = useState('info')   // info | edit | password | danger
-  const [saving, setSaving]   = useState(false)
-  const [msg, setMsg]         = useState(null)      // { type: 'ok'|'err', text }
+  const { customer, checking, updateCustomer, logout } = useCustomerAuth()
+  const [tab, setTab]           = useState('info')
+  const [saving, setSaving]     = useState(false)
+  const [msg, setMsg]           = useState(null)
   const [showAuth, setShowAuth] = useState(false)
   const [authTab, setAuthTab]   = useState('login')
 
-  // Edit form
   const [editForm, setEditForm] = useState({
     name:  customer?.name  || '',
     phone: customer?.phone || '',
     city:  customer?.city  || '',
   })
 
-  // Password form
   const [passForm, setPassForm] = useState({
     current: '', next: '', confirm: ''
   })
+
+  useEffect(() => {
+    if (customer) {
+      setEditForm({
+        name:  customer.name  || '',
+        phone: customer.phone || '',
+        city:  customer.city  || '',
+      })
+    }
+  }, [customer])
 
   function flash(type, text) {
     setMsg({ type, text })
     setTimeout(() => setMsg(null), 3500)
   }
 
-  // ── Save profile edits ─────────────────────────────────
   async function saveInfo(e) {
     e.preventDefault(); setSaving(true)
     try {
@@ -62,7 +106,6 @@ export default function ProfilePage() {
     finally { setSaving(false) }
   }
 
-  // ── Change password ─────────────────────────────────────
   async function changePassword(e) {
     e.preventDefault(); setSaving(true)
     if (passForm.next !== passForm.confirm) {
@@ -80,6 +123,19 @@ export default function ProfilePage() {
       flash('ok', 'تم تغيير كلمة المرور بنجاح ✦')
     } catch (err) { flash('err', err.message) }
     finally { setSaving(false) }
+  }
+
+  // ── Checking state — show skeleton ──────────────────────
+  if (checking) {
+    return (
+      <div className={styles.page}>
+        <div className={styles.bgDeco} />
+        <div className={styles.container}>
+          <SidebarSkeleton />
+          <MainSkeleton />
+        </div>
+      </div>
+    )
   }
 
   // ── Not logged in ───────────────────────────────────────
@@ -113,7 +169,6 @@ export default function ProfilePage() {
 
   return (
     <div className={styles.page}>
-      {/* Subtle bg decoration */}
       <div className={styles.bgDeco}/>
 
       <div className={styles.container}>
@@ -128,16 +183,11 @@ export default function ProfilePage() {
           <p className={styles.sidebarEmail}>{customer.email}</p>
           <p className={styles.sidebarJoin}>عضو منذ {joinDate}</p>
 
-          <div className={styles.statsRow}>
-            <StatCard icon="⭐" label="تقييم" value={customer.reviewCount || 0}/>
-            <StatCard icon="📦" label="طلب"   value={customer.totalOrders || 0}/>
-          </div>
-
           <nav className={styles.nav}>
             {[
-              { key: 'info',     icon: '👤', label: 'معلوماتي' },
-              { key: 'edit',     icon: '✏️', label: 'تعديل الملف' },
-              { key: 'password', icon: '🔒', label: 'كلمة المرور' },
+              { key: 'info',     icon: <User size={16}/>,    label: 'معلوماتي' },
+              { key: 'edit',     icon: <PenLine size={16}/>,  label: 'تعديل الملف' },
+              { key: 'password', icon: <Lock size={16}/>,     label: 'كلمة المرور' },
             ].map(item => (
               <button key={item.key}
                 className={`${styles.navBtn} ${tab === item.key ? styles.navActive : ''}`}
@@ -146,10 +196,10 @@ export default function ProfilePage() {
                 {item.label}
               </button>
             ))}
-            <button className={`${styles.navBtn} ${styles.navLogout}`} onClick={logout}>
-              <span className={styles.navIcon}>🚪</span>
-              تسجيل الخروج
-            </button>
+              <button className={`${styles.navBtn} ${styles.navLogout}`} onClick={logout}>
+                <LogOut size={16}/>
+                تسجيل الخروج
+              </button>
           </nav>
 
           <a href="/" className={styles.backToStore}>
@@ -163,14 +213,12 @@ export default function ProfilePage() {
         {/* ── MAIN CONTENT ── */}
         <main className={styles.main}>
 
-          {/* Toast */}
           {msg && (
             <div className={`${styles.toast} ${msg.type === 'err' ? styles.toastErr : ''}`}>
               {msg.type === 'ok' ? '✓' : '⚠'} {msg.text}
             </div>
           )}
 
-          {/* INFO TAB */}
           {tab === 'info' && (
             <div className={styles.section}>
               <h3 className={styles.sectionTitle}>معلوماتي</h3>
@@ -180,7 +228,6 @@ export default function ProfilePage() {
                   { label: 'البريد الإلكتروني',   value: customer.email },
                   { label: 'رقم الجوال',          value: customer.phone || 'غير محدد' },
                   { label: 'المدينة',             value: customer.city  || 'غير محددة' },
-                  { label: 'عدد التقييمات',       value: customer.reviewCount || 0 },
                   { label: 'تاريخ الانضمام',      value: joinDate },
                 ].map(({ label, value }) => (
                   <div key={label} className={styles.infoRow}>
@@ -195,7 +242,6 @@ export default function ProfilePage() {
             </div>
           )}
 
-          {/* EDIT TAB */}
           {tab === 'edit' && (
             <div className={styles.section}>
               <h3 className={styles.sectionTitle}>تعديل الملف الشخصي</h3>
@@ -233,7 +279,6 @@ export default function ProfilePage() {
             </div>
           )}
 
-          {/* PASSWORD TAB */}
           {tab === 'password' && (
             <div className={styles.section}>
               <h3 className={styles.sectionTitle}>تغيير كلمة المرور</h3>
